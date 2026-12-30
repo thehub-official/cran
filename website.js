@@ -22,15 +22,20 @@ async function load() {
   try {
     const r = await fetch("builds.json", { cache: "no-store" });
     if (!r.ok) throw new Error(r.status);
-    // the bottom line
-    builds = Object.entries(await r.json()).reverse();
+    builds = await r.json();
   } catch (e) {
     console.error("builds.json:", e);
     return;
   }
-  if (!builds.length) return;
-  $("get").href = builds[0][1];
-  for (const [v, u] of builds) {
+  // "latest"
+  const { latest, ...versions } = builds;
+  const list = Object.entries(versions).reverse();
+  let url = versions[latest] || latest || list[0]?.[1];
+  if (!url) return;
+  if (!list.some(([, u]) => u === url)) list.unshift(["latest", url]);
+
+  $("get").href = url;
+  for (const [v, u] of list) {
     const li = document.createElement("li");
     li.append(link(v, u));
     $("log").append(li);
