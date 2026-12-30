@@ -1,33 +1,46 @@
+// Screenshots: screens/1.png ... screens/5.png
+const SCREENS = [1, 2, 3, 4, 5].map(n => `screens/${n}.png`);
 const $ = id => document.getElementById(id);
 
-const label = b => `CRAN ${b.version} (${b.size})`;
+if ($("screens")) for (const src of SCREENS) {
+  const img = new Image();
+  img.alt = "CRAN screenshot";
+  img.onerror = () => img.remove();
+  img.src = src;
+  $("screens").append(img);
+}
+
+function link(version, url) {
+  const a = document.createElement("a");
+  a.href = url;
+  a.textContent = `CRAN ${version}`;
+  return a;
+}
 
 async function load() {
-  let data;
+  let builds;
   try {
-    const r = await fetch("build/index.json", { cache: "no-store" });
-    if (!r.ok) return;
-    data = await r.json();
-  } catch { return; } // fetch does not work over file://
-  const builds = data.builds; // newest first
-  const latest = builds[0];
-
-  if ($("screens")) for (const src of data.screens) {
-    const img = new Image();
-    img.src = src;
-    img.alt = "CRAN screenshot";
-    $("screens").append(img);
+    const r = await fetch("builds.json", { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    // newest version first: a1.0.10 goes above a1.0.9
+    builds = Object.entries(await r.json())
+      .sort(([a], [b]) => b.localeCompare(a, "en", { numeric: true }));
+  } catch (e) {
+    console.error("builds.json:", e);
+    return;
   }
-  if (!latest) return;
-  if ($("latest")) $("latest").textContent = label(latest);
-  if ($("log")) for (const b of builds) {
+  if (!builds.length) return;
+  const [version, url] = builds[0];
+
+  if ($("latest")) $("latest").replaceChildren(link(version, url));
+  if ($("log")) for (const [v, u] of builds) {
     const li = document.createElement("li");
-    li.textContent = `CRAN ${b.version}, ${b.date}`;
+    li.append(link(v, u));
     $("log").append(li);
   }
   if ($("file")) {
-    $("file").textContent = label(latest);
-    $("get").href = latest.file;
+    $("file").textContent = `CRAN ${version}`;
+    $("get").href = url;
     $("get").hidden = false;
   }
 }
