@@ -15,7 +15,7 @@ h1{margin:0;padding:64px 22px;text-align:center;font-size:clamp(56px,14vw,140px)
 h2{margin:40px 0 14px;font-size:22px}
 a{color:var(--link)}
 button{font:inherit;cursor:pointer}
-.buy{background:var(--btn);color:#fff;border:0;border-radius:3px;padding:8px 14px;margin-right:10px}
+.buy{display:inline-block;text-decoration:none;background:var(--btn);color:#fff;border:0;border-radius:3px;padding:8px 14px;margin-right:10px}
 .dim{color:var(--dim)}
 aside img{display:block;width:100%;margin-bottom:11px}
 li{margin-bottom:6px}
@@ -28,7 +28,7 @@ li{margin-bottom:6px}
 <div class="cols">
 <div>
 <p>A downloadable game for Windows</p>
-<p><a href="purchase.html"><button class="buy">Download Now</button></a><span class="dim">Free</span></p>
+<p><a id="get" class="buy">Download Now</a><span class="dim">Free</span></p>
 <p>You are somewhere you shouldn’t be. Yellow walls, buzzing lamps, rooms that go on and on. There has to be a way out.</p>
 <p>CRAN is a co-op horror game for up to 8 players. Explore strange levels, search for supplies, solve problems together and keep moving deeper.</p>
 <p>Your backpack is small, your legs get tired and your mind does not stay calm forever. Grab what you need and think before you use it.</p>
@@ -41,9 +41,6 @@ li{margin-bottom:6px}
 <p><b>Q:</b> Is there a difficulty setting?<br><b>A:</b> Yes, Normal and Hard. On Hard you find fewer supplies and it is tougher on your mind and legs.</p>
 <p><b>Q:</b> What happens if I die?<br><b>A:</b> You can spectate the players who are still alive.</p>
 <p><b>Q:</b> Are there achievements?<br><b>A:</b> Yes. Some are easy to get, others you will have to earn.</p>
-<h2>Download</h2>
-<p>Click Download Now to get the following file:</p>
-<p id="latest" class="dim">No builds yet.</p>
 <h2>All versions</h2>
 <ul id="log"></ul>
 </div>
