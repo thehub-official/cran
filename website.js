@@ -1,4 +1,4 @@
-// screenshots
+// Screenshots
 const SCREENS = [1, 2, 3, 4, 5].map(n => `screens/${n}.png`);
 const $ = id => document.getElementById(id);
 
@@ -32,7 +32,6 @@ async function load() {
   const list = Object.entries(versions).reverse();
   let url = versions[latest] || latest || list[0]?.[1];
   if (!url) return;
-  if (!list.some(([, u]) => u === url)) list.unshift(["latest", url]);
 
   $("get").href = url;
   for (const [v, u] of list) {
