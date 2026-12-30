@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Download CRAN</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;padding:24px 12px;background:#000;color:#eee;font:18px/1.5 Lato,"Segoe UI",sans-serif}
+.box{position:relative;max-width:666px;margin:auto;background:#111114;border:1px solid #333}
+h1{margin:0;padding:20px 46px;font-size:22px;border-bottom:1px solid #2a2a2e}
+.close{position:absolute;right:20px;top:16px;color:#999;text-decoration:none;font-size:30px}
+.in{padding:20px 46px}
+.files{border-block:1px dashed #333;padding:12px 0;font-size:15px}
+.files p{margin:4px 0;text-align:center}
+#get{display:block;background:#00c565;color:#fff;text-align:center;padding:12px;border-radius:3px;text-decoration:none}
+#get[hidden]{display:none}
+a{color:#00c96b}
+@media(max-width:500px){.in,h1{padding-inline:18px}h1{padding-right:56px}}
+</style>
+</head>
+<body>
+<div class="box">
+<a class="close" href="index.html" aria-label="Close">×</a>
+<h1>Download CRAN</h1>
+<div class="in">
+<p>CRAN is free.</p>
+<div class="files"><p><i>Included files</i></p><p id="file">No builds yet.</p></div>
+<p><a id="get" hidden download>Download</a></p>
+</div>
+</div>
+<script src="website.js"></script>
+</body>
+</html>
