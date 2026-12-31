@@ -4,22 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CRAN</title>
-<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#000;--panel:#0a0a0c;--text:#fff;--dim:#8a8a8a;--link:#00c96b;--btn:#00c565;--line:#2a2a2e}
+:root{color-scheme:dark;--bg:#0d0b03;--panel:#000;--text:#d8cfa6;--dim:#8f875f;--accent:#e3c446;--line:#3a3416}
 *{box-sizing:border-box}
-body{margin:0;color:var(--text);font:17px/1.5 'Share Tech Mono',monospace;background:var(--bg) radial-gradient(#333 1px,transparent 1px) 0 0/23px 23px}
-main{max-width:1056px;margin:auto;background:var(--panel);min-height:100vh}
-h1{margin:0;padding:64px 22px;text-align:center;font-size:clamp(56px,14vw,140px);font-weight:400;letter-spacing:.12em;text-shadow:0 0 18px #aab4ff}
-.cols{display:grid;grid-template-columns:minmax(0,1fr) 381px;gap:32px;padding:22px}
-h2{margin:40px 0 14px;font-size:22px}
-a{color:var(--link)}
-button{font:inherit;cursor:pointer}
-.buy{display:inline-block;text-decoration:none;background:var(--btn);color:#fff;border:0;border-radius:3px;padding:8px 14px;margin-right:10px}
+body{margin:0;color:var(--text);background:var(--bg) repeating-linear-gradient(90deg,transparent 0 30px,#171404 30px 32px);font:17px/1.65 'DotGothic16',monospace}
+main{max-width:960px;margin:auto;background:var(--panel);min-height:100vh;border-inline:1px solid var(--line)}
+h1{margin:0;padding:56px 20px 44px;text-align:center;font-size:clamp(64px,15vw,136px);font-weight:400;letter-spacing:.14em;text-indent:.14em;line-height:1;color:var(--accent);text-shadow:0 0 28px #e3c44680;border-bottom:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:36px;padding:28px}
+.cols:has(aside:empty){grid-template-columns:minmax(0,640px);justify-content:center}
+h2{margin:44px 0 16px;font-size:24px;text-align:center;color:var(--accent)}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.get{display:flex;align-items:center;flex-wrap:wrap;gap:16px;border:1px solid var(--line);padding:16px;margin-bottom:24px}
+.buy{text-decoration:none;background:var(--accent);color:#000;border-radius:3px;padding:10px 22px}
+.buy:hover{filter:brightness(1.15)}
 .dim{color:var(--dim)}
-aside img{display:block;width:100%;margin-bottom:11px}
-li{margin-bottom:6px}
-@media(max-width:800px){.cols{grid-template-columns:1fr}}
+.faq p{margin:0;padding:12px 0;border-top:1px solid var(--line)}
+.faq b{color:var(--accent);font-weight:400}
+#log{list-style:none;padding:0}
+#log a{display:block;padding:10px 0;border-top:1px solid var(--line);text-decoration:none}
+#log a:hover{text-decoration:underline}
+aside img{display:block;width:100%;margin-bottom:14px;border:1px solid var(--line)}
+@media(max-width:800px){.cols,.cols:has(aside:empty){grid-template-columns:minmax(0,1fr);padding:18px}}
 </style>
 </head>
 <body>
@@ -27,20 +34,22 @@ li{margin-bottom:6px}
 <h1>CRAN</h1>
 <div class="cols">
 <div>
-<p>A downloadable game for Windows</p>
-<p><a id="get" class="buy" href="https://github.com/thehub-official/cran/releases/latest">Download Now</a><span class="dim">Free</span></p>
+<p class="dim">A downloadable game for Windows</p>
+<div class="get"><a id="get" class="buy" href="https://github.com/thehub-official/cran/releases/latest">Download Now</a><span class="dim">Free</span></div>
 <p>You are somewhere you shouldn’t be. Yellow walls, buzzing lamps, rooms that go on and on. There has to be a way out.</p>
 <p>CRAN is a co-op horror game for up to 8 players. Explore strange levels, search for supplies, solve problems together and keep moving deeper.</p>
 <p>Your backpack is small, your legs get tired and your mind does not stay calm forever. Grab what you need and think before you use it.</p>
 <p>You are not alone down here. Some things chase what they see. Some listen. Talking to your friends helps, but be careful who else hears you.</p>
 <p>Every level plays by its own rules. Learn them, share what you find and try to get everyone out alive.</p>
 <h2>Quick FAQ</h2>
+<div class="faq">
 <p><b>Q:</b> Is there a chat?<br><b>A:</b> Yes. There is text chat and voice chat (hold V to talk).</p>
 <p><b>Q:</b> How many people can play together?<br><b>A:</b> Up to 8 players in one room.</p>
 <p><b>Q:</b> Can I keep my room private?<br><b>A:</b> Yes. You can set a password when you create it.</p>
 <p><b>Q:</b> Is there a difficulty setting?<br><b>A:</b> Yes, Normal and Hard. On Hard you find fewer supplies and it is tougher on your mind and legs.</p>
 <p><b>Q:</b> What happens if I die?<br><b>A:</b> You can spectate the players who are still alive.</p>
 <p><b>Q:</b> Are there achievements?<br><b>A:</b> Yes. Some are easy to get, others you will have to earn.</p>
+</div>
 <h2>All versions</h2>
 <ul id="log"></ul>
 </div>
